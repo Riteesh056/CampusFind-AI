@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusFind AI</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230B1116'/%3E%3Ccircle cx='10.5' cy='10.5' r='5.5' fill='none' stroke='%23A8FF1F' stroke-width='2.2'/%3E%3Cpath d='M15 15l4.5 4.5' stroke='%23A8FF1F' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button type="button" class="brand-btn" id="nav-home">
+            <span class="brand-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="6" />
+                <path d="M15.2 15.2L20 20" />
+                <path d="M8.5 8.5a3.2 3.2 0 0 1 3.5-.6" opacity="0.65" />
+              </svg>
+            </span>
+            <span>CampusFind AI</span>
+          </button>
+          <button type="button" class="desk-link-btn" id="nav-desk">
+            Security Desk
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view active" aria-labelledby="home-title">
+          <div class="card hero-card">
+            <h1 id="home-title" class="hero-title">Campus Lost &amp; Found</h1>
+            <p class="hero-subtitle">
+              Report a missing item or log something you found on campus in seconds.
+            </p>
+
+            <div class="home-actions">
+              <button type="button" id="btn-go-lost" class="btn btn-primary btn-lg">
+                I lost something
+              </button>
+              <button type="button" id="btn-go-found" class="btn btn-found btn-lg">
+                I found something
+              </button>
+            </div>
+
+            <div class="home-meta">
+              <span id="home-stats">4 active found items stored locally</span>
+              <button type="button" id="btn-reset-data" class="btn btn-secondary btn-inline">
+                Reset sample data
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOST FORM VIEW -->
+        <section id="view-lost" class="view" aria-labelledby="lost-title">
+          <div class="view-header">
+            <h1 id="lost-title" class="view-title">Report a Lost Item</h1>
+            <button type="button" class="btn btn-ghost" data-go-home>← Back</button>
+          </div>
+
+          <div class="card">
+            <div id="lost-error" class="alert alert-error hidden" role="alert"></div>
+            <form id="lost-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="lost-image">
+                  Photo <span class="optional-tag">(optional)</span>
+                </label>
+                <div class="upload-box">
+                  <input id="lost-image" type="file" accept="image/*" />
+                  <p class="field-hint">Images are resized in your browser before saving.</p>
+                  <div id="lost-preview-wrap" class="image-preview-wrap">
+                    <img id="lost-preview" class="image-preview" alt="Lost item preview" />
+                    <div class="image-meta-row">
+                      <span id="lost-image-meta"></span>
+                      <button type="button" id="lost-clear-img" class="btn btn-secondary btn-inline">
+                        Remove photo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="lost-category">
+                  Category <span class="required-tag">*</span>
+                </label>
+                <select id="lost-category" required>
+                  <option value="">Select a category...</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Keys & IDs">Keys &amp; IDs</option>
+                  <option value="Bags & Wallets">Bags &amp; Wallets</option>
+                  <option value="Clothing & Accessories">Clothing &amp; Accessories</option>
+                  <option value="Books & Stationery">Books &amp; Stationery</option>
+                  <option value="Water Bottles & Gear">Water Bottles &amp; Gear</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="lost-description">
+                  Description <span class="required-tag">*</span>
+                </label>
+                <textarea
+                  id="lost-description"
+                  placeholder="Color, brand, size, or anything helpful..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="lost-location">
+                  Last seen location <span class="required-tag">*</span>
+                </label>
+                <input
+                  id="lost-location"
+                  type="text"
+                  placeholder="e.g., Main Library 2nd Floor"
+                  required
+                />
+                <div class="chip-row" data-chip-target="lost-location">
+                  <button type="button" class="chip">Main Library</button>
+                  <button type="button" class="chip">Student Union</button>
+                  <button type="button" class="chip">Science Hall</button>
+                  <button type="button" class="chip">Recreation Center</button>
+                  <button type="button" class="chip">Cafeteria</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="lost-datetime">
+                  Date &amp; time lost <span class="required-tag">*</span>
+                </label>
+                <input id="lost-datetime" type="datetime-local" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                Submit Lost Report
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- FOUND FORM VIEW -->
+        <section id="view-found" class="view" aria-labelledby="found-title">
+          <div class="view-header">
+            <h1 id="found-title" class="view-title">Report a Found Item</h1>
+            <button type="button" class="btn btn-ghost" data-go-home>← Back</button>
+          </div>
+
+          <div class="card">
+            <div id="found-error" class="alert alert-error hidden" role="alert"></div>
+            <form id="found-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="found-image">
+                  Photo <span class="required-tag">*</span>
+                </label>
+                <div class="upload-box">
+                  <input id="found-image" type="file" accept="image/*" required />
+                  <p class="field-hint">Take or upload a photo. It is resized before saving and never shown to claimants.</p>
+                  <div id="found-preview-wrap" class="image-preview-wrap">
+                    <img id="found-preview" class="image-preview" alt="Found item preview" />
+                    <div class="image-meta-row">
+                      <span id="found-image-meta"></span>
+                      <button type="button" id="found-clear-img" class="btn btn-secondary btn-inline">
+                        Remove photo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="found-category">
+                  Category <span class="required-tag">*</span>
+                </label>
+                <select id="found-category" required>
+                  <option value="">Select a category...</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Keys & IDs">Keys &amp; IDs</option>
+                  <option value="Bags & Wallets">Bags &amp; Wallets</option>
+                  <option value="Clothing & Accessories">Clothing &amp; Accessories</option>
+                  <option value="Books & Stationery">Books &amp; Stationery</option>
+                  <option value="Water Bottles & Gear">Water Bottles &amp; Gear</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="found-description">
+                  Description <span class="required-tag">*</span>
+                </label>
+                <textarea
+                  id="found-description"
+                  placeholder="Describe the item clearly (color, brand, type)..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="found-location">
+                  Where was it found? <span class="required-tag">*</span>
+                </label>
+                <input
+                  id="found-location"
+                  type="text"
+                  placeholder="e.g., Science Hall Room 204"
+                  required
+                />
+                <div class="chip-row" data-chip-target="found-location">
+                  <button type="button" class="chip">Main Library</button>
+                  <button type="button" class="chip">Student Union</button>
+                  <button type="button" class="chip">Science Hall</button>
+                  <button type="button" class="chip">Recreation Center</button>
+                  <button type="button" class="chip">Cafeteria</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="found-datetime">
+                  Date &amp; time found <span class="required-tag">*</span>
+                </label>
+                <input id="found-datetime" type="datetime-local" required />
+              </div>
+
+              <div class="field hidden-detail-box">
+                <label for="found-hidden-detail">
+                  One hidden detail <span class="required-tag">*</span>
+                </label>
+                <input
+                  id="found-hidden-detail"
+                  type="text"
+                  placeholder="e.g., Small scratch near port, initials inside, sticker on bottom"
+                  required
+                />
+                <p class="field-hint">
+                  Required to verify the real owner. Never shown on the matches page.
+                </p>
+              </div>
+
+              <button type="submit" class="btn btn-found">
+                Submit Found Report
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- MATCHES VIEW -->
+        <section id="view-matches" class="view" aria-labelledby="matches-title">
+          <div class="view-header">
+            <h1 id="matches-title" class="view-title">Possible Matches</h1>
+            <button type="button" class="btn btn-ghost" data-go-home>← Home</button>
+          </div>
+
+          <div id="matches-query-summary" class="card match-summary-card"></div>
+
+          <div id="matches-fallback-banner" class="alert alert-info hidden" style="margin-top: 12px;">
+            Basic match mode: some or all items were scored using category, location, and keywords (photo missing or Gemini unavailable).
+          </div>
+
+          <div id="matches-loading" class="card hidden" style="margin-top: 12px;">
+            <div class="loading-row">
+              <span class="loading-spinner" aria-hidden="true"></span>
+              <span class="field-hint" style="font-size: 0.95rem; margin: 0;">
+                Comparing items and photos...
+              </span>
+            </div>
+            <div class="skeleton-stack" aria-hidden="true">
+              <div class="skeleton-line skeleton-line-lg"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line skeleton-line-sm"></div>
+            </div>
+          </div>
+
+          <div id="matches-list" class="matches-list"></div>
+        </section>
+
+        <!-- VERIFY VIEW -->
+        <section id="view-verify" class="view" aria-labelledby="verify-title">
+          <div class="view-header">
+            <h1 id="verify-title" class="view-title">Verify Ownership</h1>
+            <button type="button" id="btn-back-to-matches" class="btn btn-ghost">← Matches</button>
+          </div>
+
+          <div class="card">
+            <div class="match-card-top" style="margin-bottom: 10px;">
+              <strong id="verify-match-label">Possible Match</strong>
+              <span id="verify-attempts-pill" class="attempts-pill">3 attempts left</span>
+            </div>
+            <p class="field-hint" style="margin: 0 0 14px;">
+              Describe the hidden detail recorded by the finder. Vague answers will not pass.
+            </p>
+
+            <div id="verify-feedback" class="alert hidden" role="alert"></div>
+
+            <form id="verify-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="verify-answer">
+                  Hidden detail description <span class="required-tag">*</span>
+                </label>
+                <textarea
+                  id="verify-answer"
+                  placeholder="Be specific (e.g., exact sticker, scratch location, initials, or item inside)..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" id="verify-submit" class="btn btn-primary">
+                Check Hidden Detail
+              </button>
+            </form>
+
+            <div id="verify-blocked" class="hidden" style="display: grid; gap: 12px;">
+              <div id="verify-blocked-msg" class="alert alert-warning" style="margin-bottom: 0;">
+                Manual check needed at the security desk. (3 of 3 secret-detail attempts failed.)
+              </div>
+              <button type="button" class="btn btn-secondary" data-go-matches>Back to Matches</button>
+              <button type="button" class="btn btn-ghost" data-go-home style="justify-self: center;">Back to Home</button>
+            </div>
+
+            <div id="verify-success" class="hidden" style="display: grid; gap: 14px;">
+              <div class="verify-success-header">
+                <svg class="verify-checkmark" viewBox="0 0 52 52" aria-hidden="true">
+                  <circle class="verify-checkmark-circle" cx="26" cy="26" r="24" fill="none" />
+                  <path class="verify-checkmark-check" fill="none" d="M15 27l7 7 15-15" />
+                </svg>
+                <div class="alert alert-success" style="margin-bottom: 0; flex: 1;">
+                  Ownership verified! Show this code at the campus security desk to collect your item.
+                </div>
+              </div>
+              <div class="claim-code-box">
+                <div class="claim-code-label">6-Digit Claim Code</div>
+                <div id="verify-claim-code" class="claim-code-value">------</div>
+                <button type="button" id="btn-copy-claim-code" class="btn btn-secondary btn-inline copy-code-btn">
+                  Copy code
+                </button>
+              </div>
+              <button type="button" class="btn btn-primary" data-go-home>Back to Home</button>
+              <button type="button" class="btn btn-secondary" data-go-matches>Back to Matches</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORT SAVED VIEW (Found Item confirmation) -->
+        <section id="view-saved" class="view" aria-labelledby="saved-title">
+          <div class="view-header">
+            <h1 id="saved-title" class="view-title">Report Saved</h1>
+            <button type="button" class="btn btn-ghost" data-go-home>← Home</button>
+          </div>
+
+          <div class="card">
+            <div id="saved-banner" class="alert alert-success"></div>
+            <div id="saved-details" class="summary-grid"></div>
+            <div style="margin-top: 18px; display: grid; gap: 10px;">
+              <button type="button" class="btn btn-primary" data-go-home>Back to Home</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DESK VIEW -->
+        <section id="view-desk" class="view" aria-labelledby="desk-title">
+          <div class="view-header">
+            <h1 id="desk-title" class="view-title">Security Desk</h1>
+            <button type="button" class="btn btn-ghost" data-go-home>← Home</button>
+          </div>
+
+          <!-- PIN Lock Card -->
+          <div id="desk-pin-card" class="card">
+            <p class="field-hint" style="margin: 0 0 12px;">
+              Staff access only. Enter the Security Desk PIN from <code>.env</code>.
+            </p>
+            <div id="desk-pin-error" class="alert alert-error hidden" role="alert"></div>
+            <form id="desk-pin-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="desk-pin-input">
+                  Staff PIN <span class="required-tag">*</span>
+                </label>
+                <input
+                  id="desk-pin-input"
+                  type="password"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="Enter PIN"
+                  required
+                />
+              </div>
+              <button type="submit" id="desk-pin-submit" class="btn btn-primary">
+                Unlock Desk
+              </button>
+            </form>
+          </div>
+
+          <!-- Unlocked Desk Lookup & Side-by-Side Comparison -->
+          <div id="desk-panel" class="hidden" style="display: grid; gap: 14px;">
+            <div class="card">
+              <div class="match-card-top" style="margin-bottom: 12px;">
+                <strong>Claim Code Lookup</strong>
+                <button type="button" id="desk-lock-btn" class="btn btn-secondary btn-inline">
+                  Lock Desk
+                </button>
+              </div>
+              <div id="desk-lookup-error" class="alert alert-error hidden" role="alert"></div>
+              <form id="desk-lookup-form" class="desk-lookup-row" novalidate>
+                <input
+                  id="desk-code-input"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="Enter 6-digit claim code"
+                  required
+                />
+                <button type="submit" class="btn btn-primary desk-lookup-btn">
+                  Look Up
+                </button>
+              </form>
+            </div>
+
+            <div id="desk-result" class="hidden" style="display: grid; gap: 14px;">
+              <div id="desk-status-banner" class="alert alert-info" style="margin-bottom: 0;"></div>
+              <div id="desk-compare-grid" class="desk-compare-grid"></div>
+              <div class="card" id="desk-return-card">
+                <button type="button" id="desk-mark-returned-btn" class="btn btn-found">
+                  Mark as returned
+                </button>
+              </div>
+            </div>
+
+            <div class="card" id="desk-manual-section">
+              <div class="match-card-top" style="margin-bottom: 10px;">
+                <strong>Manual Check Needed</strong>
+                <span id="desk-manual-count" class="attempts-pill">0 pending</span>
+              </div>
+              <p class="field-hint" style="margin: 0 0 12px;">
+                Claims with 3 failed secret-detail attempts appear here. Compare normal descriptions to approve or reject.
+              </p>
+              <div id="desk-manual-list" class="matches-list" style="margin-top: 0;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="/sample-data.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
