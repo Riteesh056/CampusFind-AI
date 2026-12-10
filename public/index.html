@@ -19,9 +19,10 @@
     </div>
 
     <div class="app-shell">
+      <a class="skip-link" href="#main-content">Skip to main content</a>
       <header class="topbar">
         <div class="topbar-inner">
-          <button type="button" class="brand-btn" id="nav-home">
+          <button type="button" class="brand-btn" id="nav-home" aria-label="CampusFind AI Home">
             <span class="brand-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="10.5" cy="10.5" r="6" />
@@ -31,15 +32,17 @@
             </span>
             <span>CampusFind AI</span>
           </button>
-          <button type="button" class="desk-link-btn" id="nav-desk">
-            Security Desk
-          </button>
+          <nav aria-label="Primary">
+            <button type="button" class="desk-link-btn" id="nav-desk">
+              Security Desk
+            </button>
+          </nav>
         </div>
       </header>
 
-      <main class="main-content">
+      <main id="main-content" class="main-content" tabindex="-1">
         <!-- HOME VIEW -->
-        <section id="view-home" class="view active" aria-labelledby="home-title">
+        <section id="view-home" class="view active" aria-labelledby="home-title" aria-hidden="false">
           <div class="card hero-card">
             <h1 id="home-title" class="hero-title">Campus Lost &amp; Found</h1>
             <p class="hero-subtitle">
@@ -56,7 +59,7 @@
             </div>
 
             <div class="home-meta">
-              <span id="home-stats">4 active found items stored locally</span>
+              <span id="home-stats" aria-live="polite">4 active found items stored locally</span>
               <button type="button" id="btn-reset-data" class="btn btn-secondary btn-inline">
                 Reset sample data
               </button>
@@ -270,7 +273,7 @@
             Basic match mode: some or all items were scored using category, location, and keywords (photo missing or Gemini unavailable).
           </div>
 
-          <div id="matches-loading" class="card hidden" style="margin-top: 12px;">
+          <div id="matches-loading" class="card hidden" style="margin-top: 12px;" role="status" aria-live="polite">
             <div class="loading-row">
               <span class="loading-spinner" aria-hidden="true"></span>
               <span class="field-hint" style="font-size: 0.95rem; margin: 0;">
@@ -412,6 +415,7 @@
               </div>
               <div id="desk-lookup-error" class="alert alert-error hidden" role="alert"></div>
               <form id="desk-lookup-form" class="desk-lookup-row" novalidate>
+                <label for="desk-code-input" class="sr-only">6-digit claim code</label>
                 <input
                   id="desk-code-input"
                   type="text"
@@ -427,7 +431,7 @@
             </div>
 
             <div id="desk-result" class="hidden" style="display: grid; gap: 14px;">
-              <div id="desk-status-banner" class="alert alert-info" style="margin-bottom: 0;"></div>
+              <div id="desk-status-banner" class="alert alert-info" style="margin-bottom: 0;" role="status" aria-live="polite"></div>
               <div id="desk-compare-grid" class="desk-compare-grid"></div>
               <div class="card" id="desk-return-card">
                 <button type="button" id="desk-mark-returned-btn" class="btn btn-found">
@@ -439,7 +443,7 @@
             <div class="card" id="desk-manual-section">
               <div class="match-card-top" style="margin-bottom: 10px;">
                 <strong>Manual Check Needed</strong>
-                <span id="desk-manual-count" class="attempts-pill">0 pending</span>
+                <span id="desk-manual-count" class="attempts-pill" aria-live="polite">0 pending</span>
               </div>
               <p class="field-hint" style="margin: 0 0 12px;">
                 Claims with 3 failed secret-detail attempts appear here. Compare normal descriptions to approve or reject.

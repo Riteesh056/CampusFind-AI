@@ -106,7 +106,9 @@
 
   function showView(name, { persistSession = true } = {}) {
     Object.entries(views).forEach(([key, el]) => {
-      el.classList.toggle('active', key === name);
+      const active = key === name;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-hidden', String(!active));
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (persistSession && (name === 'home' || name === 'lost' || name === 'found' || name === 'desk')) {
