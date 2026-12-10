@@ -2,16 +2,16 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 
+const app = require('../server');
 const {
-  app,
   basicMatch,
   tokenize,
   parseDataUrl,
   hashPhotoPair,
   photoCompareCache,
   setCachedPhoto,
-  rateLimiters,
-} = require('../server');
+} = require('../lib/campusfind');
+const { rateLimiters } = app.locals;
 
 const SAMPLE_PNG =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
